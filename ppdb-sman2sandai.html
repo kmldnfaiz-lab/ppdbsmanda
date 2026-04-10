@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PPDB SMA Negeri 2 Sandai 2026/2027</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue-deep: #0D47A1;
+      --blue-mid: #1565C0;
+      --blue-light: #1E88E5;
+      --blue-soft: #E3F2FD;
+      --blue-accent: #42A5F5;
+      --white: #FFFFFF;
+      --gray-soft: #F5F8FF;
+      --gray-text: #546E7A;
+      --dark: #0A1628;
+      --gold: #FFC107;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--white);
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 2px 20px rgba(13,71,161,0.12);
+      padding: 0 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 70px;
+    }
+
+    .nav-logo {
+      display: flex; align-items: center; gap: 12px;
+      text-decoration: none;
+    }
+    .nav-logo img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
+    .nav-logo-text { line-height: 1.2; }
+    .nav-logo-text .school { font-size: 0.75rem; color: var(--gray-text); font-weight: 400; }
+    .nav-logo-text .ppdb { font-size: 0.95rem; font-weight: 700; color: var(--blue-deep); }
+
+    .nav-links { display: flex; gap: 0.3rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.82rem; font-weight: 500;
+      color: var(--gray-text);
+      padding: 0.4rem 0.85rem;
+      border-radius: 6px;
+      transition: all 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      background: var(--blue-soft);
+      color: var(--blue-deep);
+    }
+
+    .nav-cta {
+      background: var(--blue-light);
+      color: white !important;
+      border-radius: 8px !important;
+      font-weight: 600 !important;
+    }
+    .nav-cta:hover { background: var(--blue-deep) !important; color: white !important; }
+
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { display: block; width: 25px; height: 2px; background: var(--blue-deep); border-radius: 2px; transition: 0.3s; }
+
+    /* ===== HERO ===== */
+    #beranda {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--blue-deep) 0%, var(--blue-mid) 45%, #1976D2 100%);
+      position: relative; overflow: hidden;
+      display: flex; align-items: center;
+      padding: 100px 2rem 60px;
+    }
+
+    #beranda::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .hero-blob {
+      position: absolute; border-radius: 50%;
+      background: rgba(255,255,255,0.06);
+      animation: float 8s ease-in-out infinite;
+    }
+    .hero-blob:nth-child(1) { width: 400px; height: 400px; top: -100px; right: -100px; animation-delay: 0s; }
+    .hero-blob:nth-child(2) { width: 250px; height: 250px; bottom: 50px; right: 200px; animation-delay: 3s; }
+    .hero-blob:nth-child(3) { width: 180px; height: 180px; top: 200px; left: -60px; animation-delay: 5s; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-25px) scale(1.04); }
+    }
+
+    .hero-content {
+      position: relative; z-index: 2;
+      max-width: 1200px; margin: 0 auto; width: 100%;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      color: white; font-size: 0.78rem; font-weight: 600;
+      padding: 6px 16px; border-radius: 100px;
+      margin-bottom: 1.5rem;
+      animation: fadeInUp 0.6s ease both;
+    }
+    .hero-badge span { width: 8px; height: 8px; background: var(--gold); border-radius: 50%; }
+
+    .hero-title {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 800; color: white; line-height: 1.15;
+      animation: fadeInUp 0.6s 0.1s ease both;
+    }
+    .hero-title span { color: var(--gold); }
+
+    .hero-subtitle {
+      margin-top: 1rem;
+      font-size: 1rem; color: rgba(255,255,255,0.8); line-height: 1.7;
+      animation: fadeInUp 0.6s 0.2s ease both;
+    }
+
+    .hero-buttons {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      margin-top: 2rem;
+      animation: fadeInUp 0.6s 0.3s ease both;
+    }
+
+    .btn-primary {
+      background: var(--gold); color: var(--dark);
+      font-weight: 700; font-size: 0.9rem;
+      padding: 14px 28px; border-radius: 10px;
+      text-decoration: none; border: none; cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255,193,7,0.4); }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.15);
+      border: 1.5px solid rgba(255,255,255,0.4);
+      color: white; font-weight: 600; font-size: 0.9rem;
+      padding: 14px 28px; border-radius: 10px;
+      text-decoration: none; cursor: pointer;
+      transition: background 0.2s;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-secondary:hover { background: rgba(255,255,255,0.25); }
+
+    .hero-card {
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 20px; padding: 2rem;
+      animation: fadeInRight 0.7s 0.2s ease both;
+    }
+
+    .hero-card h3 {
+      color: white; font-size: 1.1rem; font-weight: 700;
+      margin-bottom: 1.2rem; display: flex; align-items: center; gap: 8px;
+    }
+    .hero-card h3::before { content: '📌'; }
+
+    .info-row {
+      display: flex; justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      font-size: 0.83rem;
+    }
+    .info-row:last-child { border-bottom: none; }
+    .info-label { color: rgba(255,255,255,0.65); }
+    .info-value { color: white; font-weight: 600; text-align: right; max-width: 60%; }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInRight {
+      from { opacity: 0; transform: translateX(40px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    /* ===== SECTIONS ===== */
+    section { padding: 80px 2rem; }
+    .container { max-width: 1200px; margin: 0 auto; }
+
+    .section-header { text-align: center; margin-bottom: 3rem; }
+    .section-tag {
+      display: inline-block;
+      background: var(--blue-soft); color: var(--blue-deep);
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 1px;
+      padding: 5px 14px; border-radius: 100px; text-transform: uppercase;
+      margin-bottom: 0.8rem;
+    }
+    .section-title {
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 800; color: var(--dark); line-height: 1.2;
+    }
+    .section-title span { color: var(--blue-light); }
+    .section-desc {
+      color: var(--gray-text); font-size: 0.95rem;
+      max-width: 560px; margin: 0.8rem auto 0; line-height: 1.7;
+    }
+    .divider {
+      width: 60px; height: 4px;
+      background: linear-gradient(90deg, var(--blue-light), var(--blue-accent));
+      border-radius: 4px; margin: 1rem auto 0;
+    }
+
+    /* ===== PROFIL SEKOLAH ===== */
+    #profil { background: var(--gray-soft); }
+
+    .kepala-sekolah-card {
+      background: white;
+      border-radius: 20px; overflow: hidden;
+      box-shadow: 0 8px 40px rgba(13,71,161,0.1);
+      display: grid; grid-template-columns: 280px 1fr;
+      margin-bottom: 3rem;
+    }
+    .ks-img {
+      background: linear-gradient(135deg, var(--blue-deep), var(--blue-light));
+      display: flex; align-items: center; justify-content: center;
+      padding: 2rem;
+    }
+    .ks-img img {
+      width: 160px; height: 200px; object-fit: cover;
+      border-radius: 12px;
+      border: 4px solid rgba(255,255,255,0.3);
+    }
+    .ks-content { padding: 2.5rem; }
+    .ks-content .tag {
+      background: var(--blue-soft); color: var(--blue-deep);
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 1px;
+      padding: 4px 12px; border-radius: 100px; text-transform: uppercase;
+    }
+    .ks-content h2 { font-size: 1.6rem; font-weight: 800; margin: 0.5rem 0 0.2rem; color: var(--dark); }
+    .ks-content .jabatan { color: var(--blue-light); font-size: 0.9rem; font-weight: 500; margin-bottom: 1.2rem; }
+    .ks-content blockquote {
+      border-left: 4px solid var(--blue-light);
+      padding: 0.5rem 1rem;
+      color: var(--gray-text); font-style: italic;
+      font-size: 0.9rem; line-height: 1.7;
+      background: var(--blue-soft); border-radius: 0 10px 10px 0;
+    }
+
+    .visi-misi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+
+    .vm-card {
+      background: white; border-radius: 16px; padding: 2rem;
+      box-shadow: 0 4px 20px rgba(13,71,161,0.07);
+      border-top: 4px solid var(--blue-light);
+      transition: transform 0.3s;
+    }
+    .vm-card:hover { transform: translateY(-4px); }
+    .vm-card h3 {
+      font-size: 1.1rem; font-weight: 700; color: var(--blue-deep);
+      margin-bottom: 1rem; display: flex; align-items: center; gap: 8px;
+    }
+    .vm-icon { font-size: 1.4rem; }
+    .vm-card p, .vm-card li {
+      color: var(--gray-text); font-size: 0.88rem; line-height: 1.8;
+    }
+    .vm-card ul { padding-left: 1.2rem; }
+    .vm-card li { margin-bottom: 0.4rem; }
+
+    .sejarah-card {
+      background: linear-gradient(135deg, var(--blue-deep), var(--blue-mid));
+      border-radius: 16px; padding: 2.5rem;
+      color: white; margin-top: 2rem;
+    }
+    .sejarah-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 1rem; }
+    .sejarah-card p { font-size: 0.88rem; line-height: 1.8; opacity: 0.9; }
+
+    /* ===== INFO PPDB ===== */
+    #info-ppdb { background: white; }
+
+    .ppdb-tabs {
+      display: flex; gap: 0.5rem; flex-wrap: wrap;
+      margin-bottom: 2.5rem; justify-content: center;
+    }
+    .tab-btn {
+      padding: 10px 22px; border-radius: 8px;
+      border: 2px solid var(--blue-soft);
+      background: white; color: var(--gray-text);
+      font-size: 0.85rem; font-weight: 600;
+      cursor: pointer; transition: all 0.2s;
+      font-family: 'Poppins', sans-serif;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--blue-light); color: white; border-color: var(--blue-light);
+    }
+
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    /* Syarat */
+    .syarat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
+    .syarat-item {
+      display: flex; gap: 1rem; align-items: flex-start;
+      background: var(--gray-soft); padding: 1.2rem;
+      border-radius: 12px; transition: box-shadow 0.2s;
+    }
+    .syarat-item:hover { box-shadow: 0 4px 16px rgba(13,71,161,0.1); }
+    .syarat-num {
+      width: 32px; height: 32px; min-width: 32px;
+      background: var(--blue-light); color: white;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 0.8rem; font-weight: 700;
+    }
+    .syarat-item p { font-size: 0.85rem; color: var(--gray-text); line-height: 1.6; }
+    .syarat-item strong { color: var(--dark); }
+
+    /* Jadwal */
+    .timeline { position: relative; max-width: 760px; margin: 0 auto; }
+    .timeline::before {
+      content: ''; position: absolute;
+      left: 22px; top: 0; bottom: 0;
+      width: 2px; background: var(--blue-soft);
+    }
+    .tl-item {
+      display: flex; gap: 1.5rem; align-items: flex-start;
+      margin-bottom: 1.5rem; position: relative;
+    }
+    .tl-dot {
+      width: 44px; height: 44px; min-width: 44px;
+      background: var(--blue-light); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-size: 1rem; z-index: 1;
+      box-shadow: 0 0 0 6px var(--blue-soft);
+    }
+    .tl-body {
+      background: white; border: 1px solid var(--blue-soft);
+      border-radius: 12px; padding: 1rem 1.2rem; flex: 1;
+    }
+    .tl-date { font-size: 0.75rem; color: var(--blue-light); font-weight: 700; margin-bottom: 2px; }
+    .tl-title { font-size: 0.9rem; font-weight: 700; color: var(--dark); }
+    .tl-desc { font-size: 0.82rem; color: var(--gray-text); margin-top: 4px; }
+
+    /* Jalur */
+    .jalur-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.5rem; }
+    .jalur-card {
+      background: white; border-radius: 16px; padding: 1.8rem;
+      border: 2px solid var(--blue-soft);
+      text-align: center; transition: all 0.3s;
+      box-shadow: 0 4px 16px rgba(13,71,161,0.06);
+    }
+    .jalur-card:hover { border-color: var(--blue-light); transform: translateY(-4px); box-shadow: 0 10px 30px rgba(30,136,229,0.15); }
+    .jalur-icon { font-size: 2.5rem; margin-bottom: 0.8rem; }
+    .jalur-card h3 { font-size: 0.95rem; font-weight: 700; color: var(--dark); margin-bottom: 0.4rem; }
+    .jalur-card p { font-size: 0.8rem; color: var(--gray-text); line-height: 1.6; }
+
+    /* ===== FORMULIR ===== */
+    #formulir { background: var(--gray-soft); }
+
+    .formulir-wrapper {
+      max-width: 800px; margin: 0 auto;
+      background: white; border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 16px 60px rgba(13,71,161,0.12);
+    }
+    .formulir-header {
+      background: linear-gradient(135deg, var(--blue-deep), var(--blue-light));
+      padding: 2.5rem;
+      display: flex; align-items: center; gap: 1.5rem;
+    }
+    .formulir-header .icon { font-size: 3rem; }
+    .formulir-header h2 { color: white; font-size: 1.5rem; font-weight: 800; }
+    .formulir-header p { color: rgba(255,255,255,0.8); font-size: 0.88rem; margin-top: 4px; }
+    .formulir-body { padding: 2.5rem; text-align: center; }
+
+    .step-list { display: flex; gap: 0; margin-bottom: 2rem; }
+    .step {
+      flex: 1; text-align: center; padding: 1rem;
+      border-bottom: 3px solid var(--blue-soft);
+      position: relative;
+    }
+    .step.done { border-color: var(--blue-light); }
+    .step-num {
+      width: 36px; height: 36px;
+      background: var(--blue-soft); color: var(--blue-deep);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 0.9rem; margin: 0 auto 6px;
+    }
+    .step.done .step-num { background: var(--blue-light); color: white; }
+    .step-label { font-size: 0.75rem; color: var(--gray-text); font-weight: 500; }
+
+    .formulir-cta {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: linear-gradient(135deg, var(--blue-deep), var(--blue-light));
+      color: white; font-size: 1rem; font-weight: 700;
+      padding: 16px 36px; border-radius: 12px;
+      text-decoration: none; transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .formulir-cta:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(21,101,192,0.35); }
+    .formulir-note { font-size: 0.8rem; color: var(--gray-text); margin-top: 1rem; }
+
+    /* ===== GALERI ===== */
+    #galeri { background: white; }
+
+    .galeri-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+    .galeri-item {
+      position: relative; overflow: hidden;
+      border-radius: 14px; aspect-ratio: 4/3;
+      cursor: pointer;
+    }
+    .galeri-item img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.4s;
+    }
+    .galeri-item:hover img { transform: scale(1.08); }
+    .galeri-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(13,71,161,0.8) 0%, transparent 60%);
+      opacity: 0; transition: opacity 0.3s;
+      display: flex; align-items: flex-end;
+      padding: 1rem;
+    }
+    .galeri-item:hover .galeri-overlay { opacity: 1; }
+    .galeri-overlay span { color: white; font-size: 0.85rem; font-weight: 600; }
+
+    /* ===== IDENTITAS CARD ===== */
+    .identitas-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem;
+      margin-top: 3rem;
+    }
+    .identitas-item {
+      background: var(--blue-soft); border-radius: 12px; padding: 1.2rem;
+    }
+    .identitas-item .label { font-size: 0.72rem; color: var(--blue-light); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    .identitas-item .value { font-size: 0.88rem; color: var(--dark); font-weight: 600; margin-top: 4px; word-break: break-all; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--dark);
+      padding: 4rem 2rem 2rem;
+      color: rgba(255,255,255,0.7);
+    }
+    .footer-grid {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem;
+      margin-bottom: 3rem;
+    }
+    .footer-brand img { width: 48px; margin-bottom: 1rem; border-radius: 50%; }
+    .footer-brand h3 { color: white; font-size: 1rem; font-weight: 700; margin-bottom: 0.3rem; }
+    .footer-brand p { font-size: 0.82rem; line-height: 1.7; }
+
+    .footer-col h4 { color: white; font-size: 0.9rem; font-weight: 700; margin-bottom: 1rem; }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 0.5rem; }
+    .footer-col ul a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.82rem; transition: color 0.2s; }
+    .footer-col ul a:hover { color: var(--blue-accent); }
+    .footer-col p { font-size: 0.82rem; line-height: 1.7; }
+    .footer-col a { color: var(--blue-accent); font-size: 0.82rem; }
+
+    .footer-bottom {
+      max-width: 1200px; margin: 0 auto;
+      padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.08);
+      text-align: center; font-size: 0.8rem;
+    }
+
+    /* ===== SCROLL TO TOP ===== */
+    #scrollTop {
+      position: fixed; bottom: 2rem; right: 2rem;
+      width: 44px; height: 44px;
+      background: var(--blue-light); color: white;
+      border-radius: 50%; border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+      box-shadow: 0 4px 16px rgba(30,136,229,0.4);
+      transition: transform 0.2s, opacity 0.3s;
+      opacity: 0; pointer-events: none; z-index: 999;
+    }
+    #scrollTop.show { opacity: 1; pointer-events: auto; }
+    #scrollTop:hover { transform: translateY(-3px); }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .hero-content { grid-template-columns: 1fr; }
+      .hero-card { display: none; }
+      .kepala-sekolah-card { grid-template-columns: 1fr; }
+      .ks-img { padding: 2rem; }
+      .visi-misi-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .galeri-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      nav { padding: 0 1rem; }
+      .nav-links { display: none; }
+      .nav-links.open { display: flex; flex-direction: column; position: fixed; top: 70px; left: 0; right: 0; background: white; padding: 1rem; box-shadow: 0 10px 30px rgba(0,0,0,0.1); z-index: 998; }
+      .hamburger { display: flex; }
+      section { padding: 60px 1.2rem; }
+      .galeri-grid { grid-template-columns: 1fr 1fr; }
+      .step-list { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#beranda" class="nav-logo">
+    <img src="https://iili.io/B2PjfKN.md.png" alt="Logo SMA N 2 Sandai" onerror="this.style.display='none'" />
+    <div class="nav-logo-text">
+      <div class="school">SMA Negeri 2 Sandai</div>
+      <div class="ppdb">PPDB 2026/2027</div>
+    </div>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#beranda" class="active">Beranda</a></li>
+    <li><a href="#profil">Profil</a></li>
+    <li><a href="#info-ppdb">Info PPDB</a></li>
+    <li><a href="#galeri">Galeri</a></li>
+    <li><a href="#formulir" class="nav-cta">Daftar Sekarang</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="beranda">
+  <div class="hero-blob"></div>
+  <div class="hero-blob"></div>
+  <div class="hero-blob"></div>
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-badge"><span></span> Pendaftaran Dibuka 10 Juni 2026</div>
+      <h1 class="hero-title">PPDB SMA Negeri 2 Sandai<br/><span>Tahun Ajaran 2026/2027</span></h1>
+      <p class="hero-subtitle">Wujudkan impianmu bersama kami. SMA Negeri 2 Sandai membuka pendaftaran peserta didik baru yang berprestasi, berkarakter, dan berwawasan luas.</p>
+      <div class="hero-buttons">
+        <a href="#formulir" class="btn-primary">✏️ Daftar Sekarang</a>
+        <a href="#info-ppdb" class="btn-secondary">📋 Info PPDB</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <h3>Identitas Sekolah</h3>
+      <div class="info-row"><span class="info-label">Nama Sekolah</span><span class="info-value">SMA Negeri 2 Sandai</span></div>
+      <div class="info-row"><span class="info-label">NPSN</span><span class="info-value">70040462</span></div>
+      <div class="info-row"><span class="info-label">Kepala Sekolah</span><span class="info-value">Sudiansyah, M.Pd.</span></div>
+      <div class="info-row"><span class="info-label">Telepon</span><span class="info-value">082299546667</span></div>
+      <div class="info-row"><span class="info-label">Email</span><span class="info-value">smansandai.02@gmail.com</span></div>
+      <div class="info-row"><span class="info-label">Buka Pendaftaran</span><span class="info-value">10 Jun – 5 Jul 2026</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROFIL -->
+<section id="profil">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Profil Sekolah</span>
+      <h2 class="section-title">Mengenal <span>SMA Negeri 2 Sandai</span></h2>
+      <div class="divider"></div>
+    </div>
+
+    <div class="kepala-sekolah-card">
+      <div class="ks-img">
+        <img src="https://iili.io/B2Pbanf.md.png" alt="Kepala Sekolah" onerror="this.src='https://via.placeholder.com/160x200/1565C0/ffffff?text=KS'" />
+      </div>
+      <div class="ks-content">
+        <span class="tag">Sambutan Kepala Sekolah</span>
+        <h2>Sudiansyah, M.Pd.</h2>
+        <p class="jabatan">Kepala SMA Negeri 2 Sandai</p>
+        <blockquote>
+          Assalamu'alaikum Wr. Wb. Selamat datang di website PPDB SMA Negeri 2 Sandai Tahun Ajaran 2026/2027. Kami mengundang putra-putri terbaik untuk bergabung. SMA Negeri 2 Sandai berkomitmen mencetak generasi unggul yang berprestasi, berkarakter Islami, dan peduli lingkungan. Wassalamu'alaikum Wr. Wb.
+        </blockquote>
+      </div>
+    </div>
+
+    <div class="visi-misi-grid">
+      <div class="vm-card">
+        <h3><span class="vm-icon">🎯</span> Visi Sekolah</h3>
+        <p><em>"Menjadi Lembaga Pendidikan berimtaq, unggul, berdaya saing, berwawasan lingkungan, inklusif, dan adil memastikan akses Pendidikan berkualitas bagi semua, mencetak generasi berkarakter, berprestasi dan kontributif."</em></p>
+      </div>
+      <div class="vm-card">
+        <h3><span class="vm-icon">🚀</span> Misi Sekolah</h3>
+        <ul>
+          <li>Menumbuhkan iman, takwa dan akhlak mulia dalam kehidupan sekolah.</li>
+          <li>Meningkatkan mutu akademik dan non-akademik untuk mewujudkan keunggulan sekolah.</li>
+          <li>Mempersiapkan siswa agar memiliki daya saing di era global dengan keterampilan abad ke-21.</li>
+          <li>Mengembangkan sekolah berwawasan lingkungan dan berkelanjutan.</li>
+          <li>Mewujudkan sekolah inklusif dan adil bagi semua peserta didik.</li>
+          <li>Mencetak generasi berkarakter, berprestasi, dan kontributif bagi masyarakat.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sejarah-card">
+      <h3>📖 Sejarah Singkat</h3>
+      <p>Didirikan pada tahun 2023, SMA Negeri 2 Sandai awalnya hanya memiliki tiga ruang kelas dan 50 siswa. Seiring berjalannya waktu, dengan dukungan orang tua, masyarakat, dan tenaga pendidik yang profesional, sekolah ini terus berkembang dan kini menjadi salah satu sekolah favorit di Kecamatan Sandai dengan berbagai prestasi akademik dan non-akademik di tingkat kota dan provinsi.</p>
+    </div>
+
+    <div class="identitas-grid">
+      <div class="identitas-item"><div class="label">Nama Sekolah</div><div class="value">SMA Negeri 2 Sandai</div></div>
+      <div class="identitas-item"><div class="label">NPSN</div><div class="value">70040462</div></div>
+      <div class="identitas-item"><div class="label">Alamat</div><div class="value">Jl. Cahaya Mentas Dsn. Tangga Tanah, Desa Sandai Kiri, Sandai</div></div>
+      <div class="identitas-item"><div class="label">Telepon</div><div class="value">082299546667</div></div>
+      <div class="identitas-item"><div class="label">Email</div><div class="value">smansandai.02@gmail.com</div></div>
+      <div class="identitas-item"><div class="label">Website Resmi</div><div class="value"><a href="https://sman2sandai.sch.id/" target="_blank" style="color:var(--blue-light)">sman2sandai.sch.id</a></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- INFO PPDB -->
+<section id="info-ppdb">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Informasi PPDB</span>
+      <h2 class="section-title">Panduan <span>Pendaftaran</span></h2>
+      <p class="section-desc">Semua informasi yang Anda butuhkan untuk mendaftar ke SMA Negeri 2 Sandai tahun ajaran 2026/2027.</p>
+      <div class="divider"></div>
+    </div>
+
+    <div class="ppdb-tabs">
+      <button class="tab-btn active" onclick="switchTab('syarat', this)">📄 Syarat Pendaftaran</button>
+      <button class="tab-btn" onclick="switchTab('jadwal', this)">📅 Jadwal</button>
+      <button class="tab-btn" onclick="switchTab('jalur', this)">🛤️ Jalur Seleksi</button>
+    </div>
+
+    <!-- Syarat -->
+    <div id="tab-syarat" class="tab-content active">
+      <div class="syarat-grid">
+        <div class="syarat-item"><div class="syarat-num">1</div><p><strong>Lulus SMP/sederajat</strong> pada tahun pelajaran 2025/2026.</p></div>
+        <div class="syarat-item"><div class="syarat-num">2</div><p><strong>Usia maksimal 17 tahun</strong> pada tanggal 1 Juli 2025.</p></div>
+        <div class="syarat-item"><div class="syarat-num">3</div><p>Mengisi <strong>formulir pendaftaran online</strong> melalui website resmi PPDB.</p></div>
+        <div class="syarat-item"><div class="syarat-num">4</div><p><strong>Fotokopi Akta Kelahiran</strong> (1 lembar)</p></div>
+        <div class="syarat-item"><div class="syarat-num">5</div><p><strong>Fotokopi Kartu Keluarga</strong> (1 lembar)</p></div>
+        <div class="syarat-item"><div class="syarat-num">6</div><p><strong>Fotokopi rapor</strong> kelas 4–6 semester 1–5</p></div>
+        <div class="syarat-item"><div class="syarat-num">7</div><p><strong>Pas foto ukuran 3x4</strong> (2 lembar)</p></div>
+        <div class="syarat-item"><div class="syarat-num">8</div><p><strong>Surat keterangan lulus</strong> dari SMP (bisa menyusul jika belum tersedia)</p></div>
+        <div class="syarat-item"><div class="syarat-num">9</div><p><strong>Fotokopi KIP/KKS/PKH</strong> (jika ada, untuk jalur afirmasi)</p></div>
+      </div>
+    </div>
+
+    <!-- Jadwal -->
+    <div id="tab-jadwal" class="tab-content">
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot">📝</div>
+          <div class="tl-body">
+            <div class="tl-date">10 Juni – 5 Juli 2026</div>
+            <div class="tl-title">Pendaftaran Online Dibuka</div>
+            <div class="tl-desc">Pendaftaran online melalui website resmi SMA Negeri 2 Sandai.</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot">🔍</div>
+          <div class="tl-body">
+            <div class="tl-date">10 – 6 Juli 2026</div>
+            <div class="tl-title">Verifikasi Berkas</div>
+            <div class="tl-desc">Proses verifikasi berkas pendaftaran oleh panitia PPDB.</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot">📋</div>
+          <div class="tl-body">
+            <div class="tl-date">8 – 10 Juli 2026</div>
+            <div class="tl-title">Tes Seleksi & Wawancara</div>
+            <div class="tl-desc">Pelaksanaan tes seleksi dan wawancara bagi calon peserta didik.</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot">🏆</div>
+          <div class="tl-body">
+            <div class="tl-date">12 Juli 2026</div>
+            <div class="tl-title">Pengumuman Hasil Seleksi</div>
+            <div class="tl-desc">Hasil seleksi diumumkan secara online melalui website resmi.</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot">✅</div>
+          <div class="tl-body">
+            <div class="tl-date">15 – 18 Juli 2026</div>
+            <div class="tl-title">Daftar Ulang & Administrasi</div>
+            <div class="tl-desc">Daftar ulang dan pembayaran administrasi bagi peserta yang diterima.</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot">🎒</div>
+          <div class="tl-body">
+            <div class="tl-date">22 – 24 Juli 2026</div>
+            <div class="tl-title">MPLS</div>
+            <div class="tl-desc">Kegiatan Masa Pengenalan Lingkungan Sekolah (MPLS).</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot">🏫</div>
+          <div class="tl-body">
+            <div class="tl-date">28 Juli 2026</div>
+            <div class="tl-title">Hari Pertama Masuk Sekolah</div>
+            <div class="tl-desc">Awal tahun ajaran baru 2026/2027.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Jalur -->
+    <div id="tab-jalur" class="tab-content">
+      <div class="jalur-grid">
+        <div class="jalur-card">
+          <div class="jalur-icon">🎓</div>
+          <h3>Jalur Umum</h3>
+          <p>Terbuka untuk semua calon peserta didik yang memenuhi syarat umum pendaftaran.</p>
+        </div>
+        <div class="jalur-card">
+          <div class="jalur-icon">🏅</div>
+          <h3>Jalur Prestasi</h3>
+          <p>Diperuntukkan bagi calon peserta didik dengan prestasi akademik maupun non-akademik.</p>
+        </div>
+        <div class="jalur-card">
+          <div class="jalur-icon">💛</div>
+          <h3>Jalur Afirmasi</h3>
+          <p>Khusus bagi pemegang KIP, KKS, atau PKH untuk memastikan akses pendidikan yang adil.</p>
+        </div>
+        <div class="jalur-card">
+          <div class="jalur-icon">🗺️</div>
+          <h3>Jalur Zonasi</h3>
+          <p>Berdasarkan kedekatan tempat tinggal calon peserta didik dengan sekolah.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERI -->
+<section id="galeri">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Galeri Sekolah</span>
+      <h2 class="section-title">Fasilitas & <span>Kegiatan</span></h2>
+      <p class="section-desc">Mengenal lebih dekat lingkungan dan fasilitas SMA Negeri 2 Sandai.</p>
+      <div class="divider"></div>
+    </div>
+    <div class="galeri-grid">
+      <div class="galeri-item">
+        <img src="https://iili.io/B2byNRa.md.png" alt="Laboratorium Komputer" onerror="this.src='https://via.placeholder.com/400x300/1565C0/ffffff?text=Lab+Komputer'" />
+        <div class="galeri-overlay"><span>💻 Laboratorium Komputer</span></div>
+      </div>
+      <div class="galeri-item">
+        <img src="https://iili.io/B2by0Dx.md.png" alt="Perpustakaan" onerror="this.src='https://via.placeholder.com/400x300/1976D2/ffffff?text=Perpustakaan'" />
+        <div class="galeri-overlay"><span>📚 Perpustakaan Sekolah</span></div>
+      </div>
+      <div class="galeri-item">
+        <img src="https://iili.io/B2bTKG9.md.png" alt="Gedung Sekolah" onerror="this.src='https://via.placeholder.com/400x300/1E88E5/ffffff?text=Gedung+Sekolah'" />
+        <div class="galeri-overlay"><span>🏫 Gedung Sekolah</span></div>
+      </div>
+      <div class="galeri-item">
+        <img src="https://iili.io/B2by8Vp.md.png" alt="Kegiatan Belajar" onerror="this.src='https://via.placeholder.com/400x300/42A5F5/ffffff?text=Kegiatan+Belajar'" />
+        <div class="galeri-overlay"><span>📖 Kegiatan Belajar</span></div>
+      </div>
+      <div class="galeri-item">
+        <img src="https://iili.io/B2bySiN.md.png" alt="Lapangan Olahraga" onerror="this.src='https://via.placeholder.com/400x300/0D47A1/ffffff?text=Lapangan+Olahraga'" />
+        <div class="galeri-overlay"><span>⚽ Lapangan Olahraga</span></div>
+      </div>
+      <div class="galeri-item">
+        <img src="https://iili.io/B2bygfI.md.png" alt="Laboratorium IPA" onerror="this.src='https://via.placeholder.com/400x300/1565C0/ffffff?text=Lab+IPA'" />
+        <div class="galeri-overlay"><span>🔬 Laboratorium IPA</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORMULIR -->
+<section id="formulir">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Formulir Online</span>
+      <h2 class="section-title">Daftar <span>Sekarang</span></h2>
+      <p class="section-desc">Isi formulir pendaftaran secara online dengan mudah dan cepat.</p>
+      <div class="divider"></div>
+    </div>
+
+    <div class="formulir-wrapper">
+      <div class="formulir-header">
+        <div class="icon">📋</div>
+        <div>
+          <h2>Formulir Pendaftaran PPDB 2026/2027</h2>
+          <p>SMA Negeri 2 Sandai — Kecamatan Sandai, Kalimantan Barat</p>
+        </div>
+      </div>
+      <div class="formulir-body">
+        <div class="step-list">
+          <div class="step done">
+            <div class="step-num">1</div>
+            <div class="step-label">Baca Syarat</div>
+          </div>
+          <div class="step done">
+            <div class="step-num">2</div>
+            <div class="step-label">Siapkan Berkas</div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-label">Isi Formulir</div>
+          </div>
+          <div class="step">
+            <div class="step-num">4</div>
+            <div class="step-label">Kirim</div>
+          </div>
+        </div>
+
+        <p style="font-size:0.9rem; color:var(--gray-text); margin-bottom:1.5rem; line-height:1.7;">
+          Pastikan Anda telah membaca semua syarat dan menyiapkan berkas yang dibutuhkan sebelum mengisi formulir. Klik tombol di bawah untuk membuka formulir pendaftaran resmi.
+        </p>
+
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSfc0nb1AU4GBmJBh-gFq-CHeZAzTw1HcwAhl7qBiHBJ6-hepg/viewform?usp=publish-editor" target="_blank" class="formulir-cta">
+          ✏️ Buka Formulir Pendaftaran
+        </a>
+        <p class="formulir-note">🕐 Pendaftaran dibuka: 10 Juni – 5 Juli 2026 &nbsp;|&nbsp; 📧 Butuh bantuan? smansandai.02@gmail.com</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img src="https://iili.io/B2PjfKN.md.png" alt="Logo" onerror="this.style.display='none'" />
+      <h3>SMA Negeri 2 Sandai</h3>
+      <p>Jl. Cahaya Mentas Dsn. Tangga Tanah,<br/>Desa Sandai Kiri, Kec. Sandai,<br/>Kalimantan Barat</p>
+    </div>
+    <div class="footer-col">
+      <h4>Menu</h4>
+      <ul>
+        <li><a href="#beranda">Beranda</a></li>
+        <li><a href="#profil">Profil Sekolah</a></li>
+        <li><a href="#info-ppdb">Info PPDB</a></li>
+        <li><a href="#galeri">Galeri</a></li>
+        <li><a href="#formulir">Formulir Online</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Kontak</h4>
+      <p>📞 082299546667<br/>📧 <a href="mailto:smansandai.02@gmail.com">smansandai.02@gmail.com</a><br/>🌐 <a href="https://sman2sandai.sch.id/" target="_blank">sman2sandai.sch.id</a></p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 SMA Negeri 2 Sandai — PPDB Tahun Ajaran 2026/2027. All rights reserved.</p>
+  </div>
+</footer>
+
+<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+  // Tab switching
+  function switchTab(id, btn) {
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // Hamburger menu
+  function toggleMenu() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+
+  // Active nav on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let pos = window.scrollY + 100;
+    sections.forEach(sec => {
+      if (pos >= sec.offsetTop && pos < sec.offsetTop + sec.offsetHeight) {
+        navLinks.forEach(a => a.classList.remove('active'));
+        const link = document.querySelector('.nav-links a[href="#' + sec.id + '"]');
+        if (link) link.classList.add('active');
+      }
+    });
+    // scroll to top button
+    document.getElementById('scrollTop').classList.toggle('show', window.scrollY > 300);
+  });
+
+  // Smooth reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.style.opacity = '1'; e.target.style.transform = 'translateY(0)'; }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.vm-card, .syarat-item, .tl-item, .jalur-card, .galeri-item').forEach(el => {
+    el.style.opacity = '0'; el.style.transform = 'translateY(24px)'; el.style.transition = 'opacity 0.5s, transform 0.5s';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
